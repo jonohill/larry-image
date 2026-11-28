@@ -1,0 +1,11 @@
+[Unit]
+Description=tv-relay
+After=download-secrets.service
+Requires=download-secrets.service
+
+[Pod]
+PodName=tv-relay
+# Containers in a pod share its network namespace, so DNS can only be set here.
+# The cloudflared sidecar resolves through these servers too.
+DNS=85.203.37.1
+DNS=85.203.37.2

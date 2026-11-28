@@ -1,0 +1,9 @@
+credentials-file: /etc/cloudflared/credentials.json
+ingress:
+  # Stream URLs carry an unguessable session token and must play on devices
+  # without an Access session, such as a Chromecast.
+  - path: ^/stream/
+    service: http://localhost:8000
+  - service: http://localhost:8000
+    originRequest:
+      access: *cf_access

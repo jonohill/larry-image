@@ -1,0 +1,25 @@
+[Unit]
+Description=tv-relay (HLS relay for IPTV channels)
+After=download-secrets.service
+Requires=download-secrets.service
+
+[Container]
+Image=ghcr.io/jonohill/tv-relay:3
+GlobalArgs=--storage-opt=additionalimagestore=/usr/lib/bootc/storage
+# Image is logically bound, so bootc keeps it in the additional store above;
+# never pull into the primary store (avoids duplicate copies / orphaned records).
+Pull=never
+Pod=tv-relay.pod
+ContainerName=tv-relay
+Environment=TZ=Pacific/Auckland
+EnvironmentFile=/run/tv-relay/env
+# Secrets are root-only 0600; :U chowns the file to the image's relay user.
+Volume=/run/tv-relay/channels.toml:/config/channels.toml:ro,U
+Tmpfs=/data:size=1g
+SecurityLabelDisable=true
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
