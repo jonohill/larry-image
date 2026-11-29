@@ -27,6 +27,7 @@ Environment=CHAPTERS_MODEL=gemini-4-hydrogen,gemini-3.8-flash,gemini-3.6-flash
 Environment=CHAPTERS_LANGUAGE=NZ English
 Environment=ENABLE_OVERCAST_PING=true
 Environment=CLEANUP_TTL=45d
+Environment=ENCODE_CODEC=xhe-aac
 # Deployment-specific + secret values (S3 creds/endpoint/bucket, public URLs,
 # Gemini API key) live here -- see secrets/cutout/env.
 EnvironmentFile=/run/cutout/env
