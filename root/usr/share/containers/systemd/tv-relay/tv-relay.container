@@ -15,7 +15,8 @@ Environment=TZ=Pacific/Auckland
 EnvironmentFile=/run/tv-relay/env
 # Secrets are root-only 0600; :U chowns the file to the image's relay user.
 Volume=/run/tv-relay/channels.toml:/config/channels.toml:ro,U
-Tmpfs=/data:size=1g
+# Podman mounts tmpfs as root 0755, which the image's relay user cannot write.
+Tmpfs=/data:size=1g,mode=1777
 SecurityLabelDisable=true
 
 [Service]
