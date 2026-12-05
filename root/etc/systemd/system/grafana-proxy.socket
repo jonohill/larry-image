@@ -1,8 +1,0 @@
-[Unit]
-Description=Grafana on-demand socket
-
-[Socket]
-ListenStream=3000
-
-[Install]
-WantedBy=sockets.target

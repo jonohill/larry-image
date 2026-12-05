@@ -1,0 +1,2 @@
+# Read by tailscale-up.service.
+TS_HOST_ARGS=--advertise-exit-node
