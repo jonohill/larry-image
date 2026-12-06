@@ -1,4 +1,4 @@
-FROM ghcr.io/jonohill/bootc-base-image:3
+FROM ghcr.io/jonohill/bootc-base-image:5
 
 # Set to 0 to build a test variant with no application quadlets enabled.
 # Tailscale and the base system services remain enabled either way, which
