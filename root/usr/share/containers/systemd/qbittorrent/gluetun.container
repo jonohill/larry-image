@@ -5,7 +5,7 @@ Requires=download-secrets.service
 RequiresMountsFor=/var/mnt/data
 
 [Container]
-Image=docker.io/qmcgaw/gluetun:v3.41.3
+Image=docker.io/qmcgaw/gluetun:v3.41.4
 GlobalArgs=--storage-opt=additionalimagestore=/usr/lib/bootc/storage
 Pull=never
 ContainerName=gluetun
